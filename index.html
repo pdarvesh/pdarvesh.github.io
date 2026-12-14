@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prasad Darveshi portfolio</title>
+<meta name="description" content="Prasad Darveshi, machine learning research engineer at Purdue University building deep learning models for biomedical signals.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23cfb991' text-anchor='middle'%3EPD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--panel:#111111;--pink:#d8d2c4;--bg:#ffffff;--ink:#121826;--mute:#4f5768;--faint:#8a92a1;--line:#e6e9f0;--acc:#8e6f3e;--accs:#f3ecdd;--cob:#8a6a35}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:40px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--mute);font:16px/1.65 Manrope,-apple-system,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.page{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:linear-gradient(90deg,var(--panel) 0 41.6667%,var(--bg) 41.6667%)}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:none;padding:clamp(40px,8vh,96px) clamp(28px,4vw,64px) 40px max(24px,6vw);display:flex;flex-direction:column;color:var(--pink);background:radial-gradient(380px circle at var(--x,25%) var(--y,18%),rgba(207,185,145,.24),rgba(207,185,145,.10) 38%,rgba(207,185,145,.03) 60%,transparent 75%)}
+h1{color:#fff;font-size:clamp(38px,4.4vw,54px);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0}
+.role{color:#fff;font-size:20px;font-weight:600;margin:12px 0 14px}
+.tag{max-width:34ch;margin:0}
+.open{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px}
+.open i{width:8px;height:8px;border-radius:50%;background:#cfb991;box-shadow:0 0 0 4px rgba(207,185,145,.25)}
+nav{margin-top:clamp(24px,5vh,52px);display:grid;gap:4px}
+nav a{display:flex;align-items:center;gap:16px;padding:6px 0;font-size:13px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.55);transition:color .2s}
+nav a::before{content:"";height:2px;width:32px;background:currentColor;border-radius:2px;transition:width .2s}
+nav a:hover,nav a.on{color:#fff}
+nav a.on::before{background:#cfb991}
+nav a:hover::before,nav a.on::before{width:64px}
+.soc{margin-top:auto;display:flex;gap:12px;align-items:center}
+.soc a{color:var(--pink);display:grid;place-items:center;width:44px;height:44px;border-radius:10px;transition:color .2s,background .2s}
+.soc a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.soc svg{width:22px;height:22px}
+main{padding:clamp(56px,10vh,96px) max(24px,6vw) 80px clamp(28px,5vw,80px)}
+main>section{max-width:740px}
+section{margin-bottom:104px}
+h2{display:flex;align-items:center;gap:16px;color:var(--ink);font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0 0 28px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+#about p{margin:0 0 16px;font-size:17px}
+#about b{color:var(--ink);font-weight:700}
+.list{display:grid;gap:8px}
+#proj .it{grid-template-columns:180px minmax(0,1fr)}
+.it{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 24px;padding:20px;margin:0 -20px;border-radius:14px;border:1px solid transparent;transition:background .2s,border-color .2s,box-shadow .2s}
+.it:hover{background:#fff;border-color:var(--line);box-shadow:0 12px 32px -18px rgba(0,0,0,.22)}
+.it:hover h3{color:var(--cob)}
+.when{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--faint);padding-top:4px}
+h3{color:var(--ink);font-size:17.5px;font-weight:700;line-height:1.35;margin:0;transition:color .2s}
+.org{color:var(--cob);font-size:15px;font-weight:600}
+.it p{margin:8px 0 0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:12.5px;font-weight:700;color:#6f5530;background:var(--accs);padding:4px 12px;border-radius:999px}
+.res{color:var(--ink);font-weight:600}
+.thumb{width:100%;aspect-ratio:16/10;border-radius:10px;background:var(--panel);display:block;margin-top:4px}
+.more{display:inline-flex;gap:8px;align-items:center;color:var(--cob);font-weight:700;margin-top:8px;padding:10px 0}
+.more:hover{color:var(--acc)}
+.talk{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.talk:last-child{border-bottom:1px solid var(--line)}
+.talk b{color:var(--ink);font-weight:700;display:block}
+.talk span{font-size:15px}
+.foot{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--faint)}
+.foot p{margin:0 0 6px}.foot a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;margin-top:36px}
+.sk h4{margin:0 0 8px;color:var(--ink);font-size:14px;font-weight:700}
+.sk p{margin:0;font-size:14.5px;line-height:1.7}
+.edu .talk:first-child{border-top:0}
+@media(max-width:900px){
+ .page{grid-template-columns:minmax(0,1fr);background:var(--bg)}
+ aside{position:static;height:auto;background:var(--panel);padding:56px max(24px,6vw) 40px}
+ nav{display:none}
+ .soc{margin-top:28px}
+ main{padding:24px max(24px,6vw) 64px;max-width:none}
+ h2{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);padding:16px max(24px,6vw);margin:0 calc(-1 * max(24px,6vw)) 16px}
+ section{margin-bottom:64px}
+}
+@media(max-width:560px){.it,.talk,#proj .it{grid-template-columns:minmax(0,1fr)}.it{margin:0;padding:16px 0}.it:hover{background:none;border-color:transparent;box-shadow:none}}
+
+html.dark{color-scheme:dark;--panel:#0a0a0a;--bg:#1a1a1c;--ink:#e9edf5;--mute:#b0b0b5;--faint:#6f7889;--line:#2e2e31;--accs:rgba(207,185,145,.14);--cob:#cfb991}
+html.dark .chips span{color:#cfb991}
+html.dark .it:hover{background:#232326;box-shadow:none}
+html.dark #about b{color:#fff}
+html.dark h2{background:rgba(26,26,28,.92)}
+body,.page{transition:background .3s,color .3s}
+.mode{margin-left:auto;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.mode:hover{background:rgba(255,255,255,.18)}
+.mode:focus-visible{outline:2px solid #cfb991;outline-offset:3px}
+.mode svg{width:20px;height:20px}
+.mode .sun,html.dark .mode .moon{display:none}
+html.dark .mode .sun{display:block}
+</style>
+</head>
+<body>
+<div class="page">
+<aside>
+  <a href="#about"><h1>Prasad Darveshi</h1></a>
+  <div class="role">Machine Learning Research Engineer</div>
+  <p class="tag">I build deep learning models and data pipelines for biomedical signals, from raw clinical recordings to rigorously evaluated results.</p>
+  <span class="open"><i></i>Open to full-time ML roles</span>
+  <nav aria-label="Sections">
+    <a href="#about" class="on">ABOUT</a>
+    <a href="#experience">EXPERIENCE</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#education">EDUCATION</a>
+    <a href="#talks">TALKS</a>
+  </nav>
+  <div class="soc">
+    <a href="https://github.com/pdarvesh" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a href="https://www.linkedin.com/in/prasad-darveshi" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    <a href="mailto:pdarveshi1@gmail.com" aria-label="Email pdarveshi1@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+    <button class="mode" id="mode" type="button" aria-label="Switch to light mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+  </div>
+</aside>
+
+<main>
+  <section id="about" aria-label="About">
+    <h2>About</h2>
+    <p>I'm a machine learning research engineer at <b>Purdue University</b>, where I build the models and data pipelines behind human hearing research. I work end to end: from raw clinical recordings exported from medical devices to <b>PyTorch models</b> evaluated with held-out participants, strong baselines and careful error analysis.</p>
+    <p>My work includes <b>1D CNNs</b> that locate landmarks in auditory brainstem responses, <b>federated learning</b> that keeps patient data on site, and the integration requirements that move data from hearing devices to the cloud. I have presented this research at four scientific conferences.</p>
+    <p>I hold an M.S. in Computer and Information Technology from Purdue and am seeking full-time roles in <b>applied machine learning</b> and <b>healthcare AI</b>.</p>
+  </section>
+
+  <section id="experience" aria-label="Experience">
+    <h2>Experience</h2>
+    <div class="list" id="jobs"></div>
+  </section>
+
+  <section id="projects" aria-label="Projects">
+    <h2>Selected projects</h2>
+    <div class="list" id="proj"></div>
+  </section>
+
+  <section id="education" aria-label="Education and skills">
+    <h2>Education and skills</h2>
+    <div class="edu">
+      <div class="talk"><div class="when">2025</div><div><b>M.S., Computer and Information Technology</b><span>Purdue University · GPA 3.7 / 4.0 · Thesis on automated ABR peak estimation and federated learning</span></div></div>
+      <div class="talk"><div class="when">2021</div><div><b>B.S., Information Technology</b><span>University of Mumbai</span></div></div>
+    </div>
+    <div class="sk" id="sk"></div>
+  </section>
+
+  <section id="talks" aria-label="Talks">
+    <h2>Conference presentations</h2>
+    <div id="tk"></div>
+    <div class="foot"><p>Open to full-time roles in applied ML and healthcare AI. The best way to reach me is <a href="mailto:pdarveshi1@gmail.com">pdarveshi1@gmail.com</a>.</p><p>© 2026 Prasad Darveshi · West Lafayette, Indiana</p></div>
+  </section>
+</main>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=a=>`<div class="chips">${a.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+
+const jobs=[
+ {w:'Jan 2026 — Present',t:'Research Engineer and Programmer',o:'Purdue University · APARC and Heinz Lab',
+  d:'Build Python and MATLAB pipelines, annotation tools and model evaluation for human auditory brainstem response research. Prepared 282 clinical waveforms for modeling, merged survey data for 700+ participants, and wrote the device-to-cloud data requirements for two research platforms.',
+  c:['Python','PyTorch','MATLAB','pandas','REST APIs']},
+ {w:'Jun 2024 — Dec 2025',t:'Graduate Research Assistant',o:'Purdue University · Heinz Lab',
+  d:'Built end-to-end pipelines for preclinical recordings, from preprocessing and alignment to training and evaluation. Ran centralized and federated CNN experiments for my M.S. thesis and presented the results at scientific conferences.',
+  c:['PyTorch','Flower','Federated learning']},
+ {w:'Aug — Dec 2024',t:'Software Engineering Intern',o:'MHAYA.AI',
+  d:'Built SQL dashboards for user behavior, sales funnel and operational metrics, working in Agile sprints.',
+  c:['SQL','Dashboards']},
+ {w:'Aug — Dec 2024',t:'Data Analyst and Student Team Lead',o:'Purdue Data Mine · Caterpillar',
+  d:'Led a student team forecasting 12 months of multi-plant shipments and presented the results and their uncertainty to Caterpillar.',
+  c:['Python','Prophet','Leadership']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`
+ <article class="it"><div class="when">${esc(j.w)}</div>
+  <div><h3>${esc(j.t)}</h3><div class="org">${esc(j.o)}</div><p>${esc(j.d)}</p>${chips(j.c)}</div></article>`).join('');
+
+// small drawn thumbnails, one per project
+const W=320,H=200,C='#cfb991',L='rgba(255,255,255,.28)',T='#eef2fb';
+const wave=(f,n=160,x0=20,x1=300)=>{let d='';for(let i=0;i<=n;i++){const t=i/n,x=x0+t*(x1-x0);d+=(i?'L':'M')+x.toFixed(1)+' '+f(t).toFixed(1)}return d};
+const g=(t,c,s)=>Math.exp(-((t-c)**2)/(2*s*s));
+const abr=t=>120-48*g(t,.18,.03)-32*g(t,.3,.03)-56*g(t,.42,.035)-34*g(t,.53,.03)-82*g(t,.62,.04)+24*g(t,.23,.03)+20*g(t,.47,.03)+58*g(t,.74,.05);
+const thumbs={
+ abr:()=>{const pk=[.18,.3,.42,.53,.62,.74];return `<path d="${wave(abr)}" fill="none" stroke="${T}" stroke-width="2.2"/>`+pk.map((t,i)=>`<line x1="${20+t*280}" y1="30" x2="${20+t*280}" y2="180" stroke="${C}" stroke-opacity=".35" stroke-dasharray="3 4"/><circle cx="${20+t*280}" cy="${abr(t)}" r="${i==4?6:4.5}" fill="${C}"/>`).join('')},
+ fed:()=>`<g stroke="${L}" stroke-width="1.5" fill="rgba(255,255,255,.06)"><rect x="24" y="40" width="80" height="56" rx="8"/><rect x="24" y="112" width="80" height="56" rx="8"/></g>
+  <circle cx="240" cy="104" r="40" fill="${C}" fill-opacity=".12" stroke="${C}" stroke-width="2"/>
+  <path d="M110 68 C160 68 170 92 198 98M110 140 C160 140 170 116 198 110" fill="none" stroke="${C}" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="${wave(t=>68+10*Math.sin(t*18)*g(t,.5,.25),40,34,94)}" stroke="${T}" fill="none" stroke-width="1.6"/>
+  <path d="${wave(t=>140+10*Math.sin(t*15)*g(t,.5,.25),40,34,94)}" stroke="${T}" fill="none" stroke-width="1.6"/>
+  <g fill="${T}"><circle cx="228" cy="96" r="4"/><circle cx="252" cy="96" r="4"/><circle cx="240" cy="116" r="4"/></g>
+  <path d="M228 96L252 96L240 116Z" fill="none" stroke="${T}" stroke-width="1.4"/>`,
+ roc:()=>`<path d="M40 30V170H290" stroke="${L}" fill="none" stroke-width="1.5"/><path d="M40 170L290 30" stroke="${L}" stroke-dasharray="4 5"/>
+  <path d="${wave(t=>170-140*(1-(1-t)**7),60,40,290)}" fill="${C}" fill-opacity=".1" stroke="none"/>
+  <path d="${wave(t=>170-140*(1-(1-t)**7),60,40,290)}" fill="none" stroke="${C}" stroke-width="2.4"/>
+  <path d="${wave(t=>170-140*(1-(1-t)**4.6),60,40,290)}" fill="none" stroke="${T}" stroke-width="1.8"/>`,
+ app:()=>`<rect x="40" y="26" width="150" height="150" rx="14" fill="rgba(255,255,255,.06)" stroke="${L}" stroke-width="2"/>
+  ${[0,1,2,3].map(i=>`<rect x="56" y="${48+i*28}" width="${90-i*8}" height="10" rx="5" fill="${L}"/><circle cx="170" cy="${53+i*28}" r="6" fill="${i<3?C:L}"/>`).join('')}
+  <path d="M250 82a22 22 0 0 1 42 6a16 16 0 0 1-2 32h-52a18 18 0 0 1 12-38z" fill="none" stroke="${T}" stroke-width="2"/>
+  <path d="M198 116h28" stroke="${C}" stroke-width="2.2"/><path d="M220 110l8 6-8 6" fill="none" stroke="${C}" stroke-width="2.2"/>`,
+ fc:()=>{const f=t=>130-30*t-18*Math.sin(t*22)*.6-8*Math.sin(t*51);const band=wave(t=>f(.55+t*.45)-10-40*t,40,174,300)+'L'+[...Array(41)].map((_,i)=>{const t=1-i/40;return (174+t*126).toFixed(1)+' '+(f(.55+t*.45)+10+40*t).toFixed(1)}).join('L')+'Z';
+  return `<path d="M20 180H300" stroke="${L}"/><path d="M174 24V180" stroke="${L}" stroke-dasharray="4 5"/>
+  <path d="${band}" fill="${C}" fill-opacity=".14"/>
+  <path d="${wave(t=>f(t*.55),90,20,174)}" fill="none" stroke="${T}" stroke-width="2"/>
+  <path d="${wave(t=>f(.55+t*.45),50,174,300)}" fill="none" stroke="${C}" stroke-width="2.2"/>`}
+};
+const svg=k=>`<svg class="thumb" viewBox="0 0 ${W} ${H}" aria-hidden="true">${thumbs[k]()}</svg>`;
+
+const proj=[
+ {k:'abr',t:'Human ABR landmark detection',y:'2026',
+  d:'A compact 1D CNN that finds six peaks and troughs in human brain responses to sound, sharpened with a local-extrema refinement step.',
+  r:'Cut landmark error by 80.9% (0.122 → 0.023 ms), checked with participant-level cross-validation.',
+  c:['PyTorch','1D CNN','Signal processing'],code:''},
+ {k:'fed',t:'Federated learning for peak estimation',y:'2025 · M.S. thesis',
+  d:'A multichannel CNN with latency and amplitude heads, trained both centrally and with Flower/FedAvg so raw recordings never leave each site.',
+  r:'0.101 ms latency error on eight held-out animals.',
+  c:['PyTorch','Flower','Federated learning'],code:''},
+ {k:'roc',t:'WaveGate: cochlear pathology classifier',y:'2025 — 2026',
+  d:'A two-stage classifier that separates normal from abnormal hearing, then names the pathology, using a fine-tuned EfficientNet-B0 on waveform images.',
+  r:'Validation AUROC of 0.902 and 0.885, with animal-level splits.',
+  c:['PyTorch','EfficientNet','Image classification'],code:''},
+ {k:'fc',t:'Shipment forecasting for Caterpillar',y:'2024',
+  d:'Led a student team forecasting a year of shipments across several plants with Prophet, validated with time-series cross-validation.',
+  r:'Presented forecasts and their uncertainty to Caterpillar stakeholders.',
+  c:['Python','Prophet','Team lead'],code:''}
+];
+document.getElementById('proj').innerHTML=proj.map(p=>`
+ <article class="it">${svg(p.k)}
+  <div><h3>${esc(p.t)}${p.code?` <a href="${esc(p.code)}" aria-label="Code for ${esc(p.t)}">↗</a>`:''}</h3>
+  <div class="org">${esc(p.y)}</div><p>${esc(p.d)}</p><p class="res">${esc(p.r)}</p>${chips(p.c)}</div></article>`).join('')+
+ `<a class="more" href="https://github.com/pdarvesh">More on GitHub →</a>`;
+
+const skills=[
+ ['Machine learning','PyTorch, scikit-learn, CNNs, federated learning (Flower), time-series forecasting'],
+ ['Languages and data','Python, MATLAB, SQL, NumPy, pandas, Matplotlib'],
+ ['Engineering','Git, Docker, AWS, SageMaker, REST APIs, Django'],
+ ['Biomedical signals','ABR preprocessing, waveform alignment, peak annotation, Interacoustics Eclipse and BioSemi data']
+];
+document.getElementById('sk').innerHTML=skills.map(k=>`<div><h4>${esc(k[0])}</h4><p>${esc(k[1])}</p></div>`).join('');
+const talks=[
+ ['ASHA 2026','Human ABR landmark assistance','Poster and recorded talk'],
+ ['VCCA 2026','Deep learning classification of hidden cochlear pathologies','Podium talk'],
+ ['ARO 2026','Cochlear pathology classification','First-author poster'],
+ ['MARC 2025','Deep learning classification of cochlear pathologies in chinchilla models','First-author poster']
+];
+document.getElementById('tk').innerHTML=talks.map(t=>`<div class="talk"><div class="when">${esc(t[0])}</div><div><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div></div>`).join('');
+
+const side=document.querySelector('aside');
+side.addEventListener('pointermove',e=>{const r=side.getBoundingClientRect();side.style.setProperty('--x',(e.clientX-r.left)+'px');side.style.setProperty('--y',(e.clientY-r.top)+'px')},{passive:true});
+
+const links=[...document.querySelectorAll('nav a')];
+const secs=[...document.querySelectorAll('main section')];
+const mark=()=>{let cur=secs[0];for(const x of secs)if(x.getBoundingClientRect().top<innerHeight*.35)cur=x;
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1];
+ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id))};
+addEventListener('scroll',mark,{passive:true});mark();
+const root=document.documentElement,mb=document.getElementById('mode');
+const setMode=d=>{root.classList.toggle('dark',d);mb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+let saved=null;try{saved=localStorage.getItem('pd-mode')}catch(e){}
+setMode(saved!=='light');
+mb.addEventListener('click',()=>{const d=!root.classList.contains('dark');setMode(d);try{localStorage.setItem('pd-mode',d?'dark':'light')}catch(e){}});
+}
+</script>
+</body>
+</html>
