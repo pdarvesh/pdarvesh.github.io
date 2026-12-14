@@ -251,9 +251,9 @@ const mark=()=>{let cur=secs[0];for(const x of secs)if(x.getBoundingClientRect()
 addEventListener('scroll',mark,{passive:true});mark();
 const root=document.documentElement,mb=document.getElementById('mode');
 const setMode=d=>{root.classList.toggle('dark',d);mb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
-let saved=null;try{saved=localStorage.getItem('pd-mode')}catch(e){}
+let saved=null;try{saved=localStorage.getItem('pd-theme')}catch(e){}
 setMode(saved!=='light');
-mb.addEventListener('click',()=>{const d=!root.classList.contains('dark');setMode(d);try{localStorage.setItem('pd-mode',d?'dark':'light')}catch(e){}});
+mb.addEventListener('click',()=>{const d=!root.classList.contains('dark');setMode(d);try{localStorage.setItem('pd-theme',d?'dark':'light')}catch(e){}});
 }
 </script>
 </body>
